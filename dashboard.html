@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="robots" content="noindex,nofollow">
+<title>Outreach Dashboard — NH-34 Khurja Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090909;--panel:#141414;--gold:#d6b46b;--gold2:#f0d99e;--muted:#b7b2a7;--white:#f7f4ec;--line:#d6b46b30}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'Hind Madurai',sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1000px,92%);margin:auto}
+.top{position:sticky;top:0;z-index:10;background:#090909f0;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12}
+.nav{height:60px;display:flex;align-items:center;justify-content:space-between}
+.brand{font:800 15px Manrope,sans-serif;color:var(--gold);letter-spacing:.08em}
+.back{color:var(--gold2);font-weight:700;font-size:14px;border:1px solid #b9914e;border-radius:30px;padding:7px 14px}
+main{padding:26px 0 80px}
+h1{font:800 clamp(26px,5vw,38px)/1.15 Manrope,'Hind Madurai',sans-serif;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+h2{font:800 clamp(20px,4vw,26px)/1.2 Manrope,'Hind Madurai',sans-serif;margin:34px 0 12px}
+.notice{border-left:3px solid var(--gold);padding:12px 16px;background:#d6b46b12;color:#e9dfc8;border-radius:0 8px 8px 0;font-size:14px}
+.notice.ok{border-color:#6fbf73;background:#6fbf7314;color:#cfead0}
+.notice.err{border-color:#d9736b;background:#d9736b14;color:#f2cfcb}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px}
+.kpi{background:linear-gradient(145deg,#1a1a1a,#101010);border:1px solid var(--line);border-radius:16px;padding:22px 16px;text-align:center}
+.kpi b{display:block;color:var(--gold2);font:800 clamp(46px,9vw,66px)/1 Manrope,sans-serif}
+.kpi span{display:block;color:var(--muted);font-weight:600;font-size:14px;margin-top:10px}
+.tblwrap{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:660px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #ffffff12;font-size:15px;vertical-align:top}
+th{color:var(--gold2);font:700 12px Manrope,sans-serif;letter-spacing:.05em;text-transform:uppercase;background:#171614}
+tbody tr:last-child td{border-bottom:0}
+td.empty{text-align:center;color:var(--muted);padding:26px 14px}
+.formbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;padding:11px 10px;border-radius:10px;border:1px solid #b9914e;background:transparent;color:var(--gold2);font:700 15px 'Hind Madurai',sans-serif;cursor:pointer}
+.tabs button.on{background:var(--gold);color:#17130b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:600;margin-bottom:5px;font-size:14px}
+input,select{width:100%;padding:12px;border-radius:8px;background:#090909;border:1px solid #5f5239;color:#fff;font:inherit;min-height:46px}
+input:focus,select:focus{outline:2px solid var(--gold)}
+.full{grid-column:1/-1}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:14px 20px;border-radius:8px;font:700 16px 'Hind Madurai',sans-serif;border:1px solid var(--gold);background:var(--gold);color:#17130b;cursor:pointer;min-height:48px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.msg{margin-top:10px;font-size:14px;min-height:20px}
+.msg.ok{color:#9fd6a2}.msg.err{color:#f2a8a1}
+.small{font-size:13px;color:var(--muted)}
+footer{padding:34px 0 70px;border-top:1px solid #ffffff18;color:var(--muted);margin-top:40px}
+@media(max-width:680px){
+  .cards{grid-template-columns:1fr;gap:10px}
+  .kpi{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:14px 18px}
+  .kpi b{font-size:56px;line-height:.95}
+  .kpi span{margin:0;max-width:58%;font-size:15px}
+  table{min-width:0}
+  thead{display:none}
+  tbody tr{display:block;padding:12px 14px;border-bottom:1px solid #ffffff16}
+  tbody tr:last-child{border-bottom:0}
+  td{display:flex;justify-content:space-between;gap:14px;border:0;padding:4px 0;text-align:right}
+  td::before{content:attr(data-label);color:var(--muted);font-weight:600;text-align:left}
+  td:first-child{display:block;text-align:left;font:700 17px Manrope,'Hind Madurai',sans-serif;color:var(--gold2);padding:0 0 6px}
+  td:first-child::before{content:none}
+  td.empty{display:block}
+  td.empty::before{content:none}
+  .grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="brand" href="index.html">NH-34 · KHURJA LAND</a><a class="back" href="index.html">← Home</a></div></header>
+<main class="wrap">
+  <h1>Outreach Dashboard</h1>
+  <p class="sub">NH-34 Khurja land — company outreach ka hisaab. Data Google Sheet se aata hai.</p>
+
+  <div id="status" class="notice">Sheet se data aa raha hai…</div>
+
+  <div class="cards">
+    <div class="kpi"><b id="cTotal">—</b><span>Kul Companies ko Email Gaya</span></div>
+    <div class="kpi"><b id="cReply">—</b><span>Kitno ka Jawab Aaya</span></div>
+    <div class="kpi"><b id="cWork">—</b><span>Kitna Kaam Baaki Hai</span></div>
+  </div>
+  <p class="small">Card ke number table se apne aap gine jaate hain. “Jawab aaya” = Jawab “Haan”. “Kaam baaki” = Status “Baaki”.</p>
+
+  <h2>Company List</h2>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Company ka naam</th><th>Category</th><th>Email bhejne ki date</th><th>Jawab aaya</th><th>Follow-up ki date</th><th>Status</th></tr></thead>
+      <tbody id="tbody"><tr><td class="empty" colspan="6">Data aa raha hai…</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2>Company Jodiye / Status Badliye</h2>
+  <div class="formbox">
+    <div class="tabs">
+      <button type="button" id="tabAdd" class="on">Nayi Company Jodiye</button>
+      <button type="button" id="tabUpd">Status Badliye</button>
+    </div>
+
+    <form id="addForm">
+      <div class="grid">
+        <div><label for="aName">Company ka naam</label><input id="aName" required maxlength="120" autocomplete="off"></div>
+        <div><label for="aCat">Category</label><select id="aCat" required><option value="">Chunein</option><option>EV</option><option>Hoarding</option><option>Mobile Tower</option></select></div>
+        <div><label for="aDate">Email bhejne ki date</label><input id="aDate" type="date" required></div>
+        <div><label for="aReply">Jawab aaya ya nahi</label><select id="aReply" required><option>Nahi</option><option>Haan</option><option>Bounce</option></select></div>
+        <div><label for="aFollow">Follow-up ki date</label><input id="aFollow" type="date"></div>
+        <div><label for="aStatus">Status</label><select id="aStatus" required><option>Baaki</option><option>Baat Chal Rahi</option><option>Mana Kiya</option><option>Deal Pakki</option></select></div>
+        <div class="full"><label for="code">Owner code</label><input id="code" inputmode="numeric" autocomplete="off" placeholder="Script me set kiya hua code"><p class="small">Pehli baar daalne ke baad is phone me yaad reh jayega.</p></div>
+        <div class="full"><button class="btn" type="submit" id="addBtn">Company jodiye</button><div class="msg" id="addMsg"></div></div>
+      </div>
+    </form>
+
+    <form id="updForm" hidden>
+      <div class="grid">
+        <div class="full"><label for="uName">Company</label><select id="uName" required><option value="">Chunein</option></select></div>
+        <div><label for="uReply">Jawab aaya ya nahi</label><select id="uReply" required><option>Nahi</option><option>Haan</option><option>Bounce</option></select></div>
+        <div><label for="uFollow">Follow-up ki date</label><input id="uFollow" type="date"></div>
+        <div><label for="uStatus">Status</label><select id="uStatus" required><option>Baaki</option><option>Baat Chal Rahi</option><option>Mana Kiya</option><option>Deal Pakki</option></select></div>
+        <div class="full"><button class="btn" type="submit" id="updBtn">Status save karein</button><div class="msg" id="updMsg"></div></div>
+      </div>
+    </form>
+  </div>
+</main>
+<footer><div class="wrap"><p class="small">NH-34 Khurja Land — outreach dashboard. Sirf company ka naam aur outreach status dikhta hai. Company ka email address website par nahi dikhta.</p></div></footer>
+<script>
+/* Apps Script Web App ka URL yahan daalein. Khaali ho to page koi number nahi banata. */
+var API_URL = "";
+
+var $ = function (id) { return document.getElementById(id); };
+var state = { rows: [], connected: false };
+
+function fmtDate(v) {
+  v = String(v || "").trim();
+  var m = v.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (m) return m[3] + "-" + m[2] + "-" + m[1];
+  return v;
+}
+
+function setStatus(kind, text) {
+  var el = $("status");
+  el.className = "notice" + (kind ? " " + kind : "");
+  el.textContent = text;
+}
+
+function setCards(connected) {
+  var rows = state.rows;
+  if (!connected) { $("cTotal").textContent = "—"; $("cReply").textContent = "—"; $("cWork").textContent = "—"; return; }
+  var replied = 0, pending = 0;
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i].reply === "Haan") replied++;
+    if (rows[i].status === "Baaki") pending++;
+  }
+  $("cTotal").textContent = rows.length;
+  $("cReply").textContent = replied;
+  $("cWork").textContent = pending;
+}
+
+function renderTable() {
+  var tbody = $("tbody");
+  while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+  var rows = state.rows;
+  if (!rows.length) {
+    var tr0 = document.createElement("tr");
+    var td0 = document.createElement("td");
+    td0.className = "empty"; td0.colSpan = 6;
+    td0.textContent = state.connected ? "Abhi koi company nahi jodi gayi." : "Abhi koi data nahi hai.";
+    tr0.appendChild(td0); tbody.appendChild(tr0);
+    return;
+  }
+  rows.forEach(function (r) {
+    var tr = document.createElement("tr");
+    var cells = [
+      ["Company", r.name],
+      ["Category", r.category || "—"],
+      ["Email bhejne ki date", fmtDate(r.emailDate) || "—"],
+      ["Jawab aaya", r.reply || "—"],
+      ["Follow-up ki date", fmtDate(r.followupDate) || "—"],
+      ["Status", r.status || "—"]
+    ];
+    cells.forEach(function (c) {
+      var td = document.createElement("td");
+      td.setAttribute("data-label", c[0]);
+      td.textContent = c[1];
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+}
+
+function fillCompanySelect() {
+  var sel = $("uName");
+  var cur = sel.value;
+  while (sel.firstChild) sel.removeChild(sel.firstChild);
+  var o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Chunein"; sel.appendChild(o0);
+  state.rows.forEach(function (r) {
+    var o = document.createElement("option"); o.value = r.name; o.textContent = r.name; sel.appendChild(o);
+  });
+  if (cur) sel.value = cur;
+}
+
+function fillUpdateFields() {
+  var name = $("uName").value;
+  var row = null;
+  state.rows.forEach(function (r) { if (r.name === name) row = r; });
+  if (!row) return;
+  $("uReply").value = row.reply || "Nahi";
+  $("uStatus").value = row.status || "Baaki";
+  var f = fmtDate(row.followupDate);
+  $("uFollow").value = /^\d{2}-\d{2}-\d{4}$/.test(f) ? (f.slice(6) + "-" + f.slice(3, 5) + "-" + f.slice(0, 2)) : "";
+}
+
+function load() {
+  if (!API_URL) {
+    state.connected = false; state.rows = [];
+    setStatus("", "Sheet abhi connect nahi hui. Isliye number khaali (—) dikh rahe hain. Sheet jodne ke baad yahi number apne aap aayenge.");
+    setCards(false); renderTable(); fillCompanySelect();
+    return;
+  }
+  setStatus("loading", "Sheet se data aa raha hai…");
+  fetch(API_URL + (API_URL.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" })
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      if (!data || !data.ok) throw new Error((data && data.error) || "Sheet se data nahi mila");
+      state.rows = data.companies || [];
+      state.connected = true;
+      setCards(true); renderTable(); fillCompanySelect();
+      setStatus("ok", state.rows.length ? "Sheet jud gayi hai. Data live hai." : "Sheet jud gayi hai. Abhi koi company nahi jodi gayi.");
+    })
+    .catch(function (e) {
+      state.connected = false; state.rows = [];
+      setCards(false); renderTable(); fillCompanySelect();
+      setStatus("err", "Sheet se data nahi aa paya. Thodi der baad page refresh karein. (" + (e && e.message ? e.message : "error") + ")");
+    });
+}
+
+function post(payload) {
+  return fetch(API_URL, { method: "POST", body: JSON.stringify(payload) }).then(function (res) { return res.json(); });
+}
+
+var codeInput = $("code");
+try { codeInput.value = localStorage.getItem("nh34_code") || ""; } catch (e) {}
+codeInput.addEventListener("change", function () { try { localStorage.setItem("nh34_code", codeInput.value.trim()); } catch (e) {} });
+
+$("tabAdd").addEventListener("click", function () {
+  $("addForm").hidden = false; $("updForm").hidden = true;
+  $("tabAdd").classList.add("on"); $("tabUpd").classList.remove("on");
+});
+$("tabUpd").addEventListener("click", function () {
+  $("addForm").hidden = true; $("updForm").hidden = false;
+  $("tabUpd").classList.add("on"); $("tabAdd").classList.remove("on");
+});
+$("uName").addEventListener("change", fillUpdateFields);
+
+$("addForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var msg = $("addMsg");
+  if (!API_URL) { msg.className = "msg err"; msg.textContent = "Sheet abhi connect nahi hui. Pehle sheet jodiye."; return; }
+  var btn = $("addBtn"); btn.disabled = true; msg.className = "msg"; msg.textContent = "Save ho raha hai…";
+  post({
+    action: "add",
+    code: codeInput.value.trim(),
+    name: $("aName").value.trim(),
+    category: $("aCat").value,
+    emailDate: $("aDate").value,
+    reply: $("aReply").value,
+    followupDate: $("aFollow").value,
+    status: $("aStatus").value
+  }).then(function (d) {
+    if (!d || !d.ok) throw new Error((d && d.error) || "Save nahi hua");
+    msg.className = "msg ok"; msg.textContent = "Save ho gaya. Sheet me company jud gayi.";
+    $("addForm").reset();
+    try { codeInput.value = localStorage.getItem("nh34_code") || ""; } catch (e2) {}
+    load();
+  }).catch(function (err) {
+    msg.className = "msg err"; msg.textContent = (err && err.message ? err.message : "Save nahi hua") + " Phir koshish karein.";
+  }).then(function () { btn.disabled = false; });
+});
+
+$("updForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var msg = $("updMsg");
+  if (!API_URL) { msg.className = "msg err"; msg.textContent = "Sheet abhi connect nahi hui. Pehle sheet jodiye."; return; }
+  if (!$("uName").value) { msg.className = "msg err"; msg.textContent = "Pehle company chunein."; return; }
+  var btn = $("updBtn"); btn.disabled = true; msg.className = "msg"; msg.textContent = "Save ho raha hai…";
+  post({
+    action: "update",
+    code: codeInput.value.trim(),
+    name: $("uName").value,
+    reply: $("uReply").value,
+    followupDate: $("uFollow").value,
+    status: $("uStatus").value
+  }).then(function (d) {
+    if (!d || !d.ok) throw new Error((d && d.error) || "Save nahi hua");
+    msg.className = "msg ok"; msg.textContent = "Save ho gaya. Status badal gaya.";
+    load();
+  }).catch(function (err) {
+    msg.className = "msg err"; msg.textContent = (err && err.message ? err.message : "Save nahi hua") + " Phir koshish karein.";
+  }).then(function () { btn.disabled = false; });
+});
+
+load();
+</script>
+</body>
+</html>
